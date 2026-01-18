@@ -1,0 +1,117 @@
+/* Import a modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+/* 1. The Moving Gradient Background */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    
+    /* Deep Modern Gradient */
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #47126b, #0f3460);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite; /* Slow background movement */
+}
+
+/* 2. The Glass Container */
+.home {
+    /* Frosted Glass Effect */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    
+    /* Grid Layout */
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: auto repeat(3, 100px);
+    gap: 15px;
+    
+    animation: fadeIn 1s ease-out; /* Board floats in on load */
+}
+
+/* 3. The Title */
+.xo {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    
+    /* Neon Glow Text */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3),
+                 0 0 20px rgba(255, 0, 222, 0.5),
+                 0 0 30px rgba(255, 0, 222, 0.5);
+}
+
+/* 4. The Squares */
+.sq {
+    background: rgba(255, 255, 255, 0.1); /* Lighter glass */
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    
+    /* Prevent text selection */
+    user-select: none;
+}
+
+/* 5. Hover Animation (Lift up) */
+.sq:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 6. Click Animation (Press down) */
+.sq:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ANIMATION KEYFRAMES --- */
+
+/* Moves the background colors slowly */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Makes the board fade in and slide up */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* --- MOBILE SPECIFIC TWEAKS --- */
+@media (max-width: 480px) {
+    .home {
+        gap: 10px; /* Smaller gaps on small screens */
+        padding: 15px;
+    }
+    .sq {
+        border-radius: 8px; /* Slightly less rounded on small screens */
+    }
+}
